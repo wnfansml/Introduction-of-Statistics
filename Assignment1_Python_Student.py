@@ -1,5 +1,5 @@
 # 통계학입문 과제 1 — 정규분포 (Python 학생용)
-# 이름: __________  학번: __________
+# 이름: __김민서__  학번: __2025199010___
 # 목표: 정규분포의 표준화, 확률, 분위수, 확률밀도 그래프를 계산함
 # 실행 전: pip install numpy scipy matplotlib
 
@@ -11,26 +11,26 @@ import matplotlib.pyplot as plt
 # X ~ N(70, 10^2)
 
 # 문제 1. 평균(mu)과 표준편차(sigma)를 변수에 저장할 것
-mu = None       # TODO: 평균 70 입력
-sigma = None    # TODO: 표준편차 10 입력
+mu = 70       # TODO: 평균 70 입력
+sigma = 10    # TODO: 표준편차 10 입력
 
 # 문제 2. 85점의 Z-score를 계산할 것
 # Z = (관측값 - 평균) / 표준편차
 score = 85
-z_score = None  # TODO: 계산식 입력
+z_score = (score - mu) / sigma  # TODO: 계산식 입력
 
 # 문제 3. 80점 이상 받을 확률 P(X >= 80)을 구할 것
 # stats.norm.cdf(x, loc=평균, scale=표준편차)는 P(X <= x)를 반환함
 # stats.norm.sf(...)는 P(X > x)를 반환함 (연속형에서 >=도 동일)
-p_above_80 = None  # TODO: stats.norm.sf(...) 사용
+p_above_80 = stats.norm.sf(80, loc=mu, scale=sigma)  # TODO: stats.norm.sf(...) 사용
 
 # 문제 4. 60~80점 사이 확률 P(60 <= X <= 80)을 구할 것
 # 힌트: P(X <= 80) - P(X <= 60)
-p_60_to_80 = None  # TODO
+p_60_to_80 = stats.norm.cdf(80, loc=mu, scale=sigma) - stats.norm.cdf(60, loc=mu, scale=sigma)  # TODO
 
 # 문제 5. 상위 5%에 해당하는 점수(95백분위수)를 구할 것
 # stats.norm.ppf(확률, loc=평균, scale=표준편차)는 해당 분위수를 반환함
-cutoff_top_5 = None  # TODO: 0.95 분위수
+cutoff_top_5 = stats.norm.ppf(0.95, loc=mu, scale=sigma)  # TODO: 0.95 분위수
 
 # 계산 결과 출력: 빈칸을 채우면 다음 코드로 확인할 수 있음
 print('2. Z-score:', z_score)
@@ -45,7 +45,7 @@ print('5. 상위 5% 기준점:', cutoff_top_5)
 # 주의: 확률밀도(세로축)는 특정 점에서의 확률 그 자체가 아님
 if mu is not None and sigma is not None:
     x = np.linspace(40, 100, 400)
-    y = None  # TODO: stats.norm.pdf(...) 사용
+    y = stats.norm.pdf(x, loc=mu, scale=sigma)  # TODO: stats.norm.pdf(...) 사용
     if y is not None:
         plt.plot(x, y, label='Normal density')
         plt.axvline(mu, linestyle='--', label='Mean = 70')
@@ -58,3 +58,6 @@ if mu is not None and sigma is not None:
 
 # [서술] 위 결과가 뜻하는 바를 2~3문장으로 작성할 것
 # 답:
+# 85점의 Z-score는 1.5로, 평균보다 1.5 표준편차 높은 점수임을 의미한다.
+# 80점 이상을 받을 확률은 약 15.87%이고, 60-80점 사이의 점수를 받을 확률을 약 68.27%이다.
+#상위 5%에 해당하는 기준 점수는 약 86.45이며, 확률밀도함수는 평균 70점을 중심으로 좌우 대칭인 종 모양을 나타낸다.
